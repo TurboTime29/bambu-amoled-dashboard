@@ -23,9 +23,16 @@ Assistant** and is designed to be OLED-safe (no static burn-in elements).
 - **Screensaver** — twinkling stars + occasional shooting stars, pure motion so
   no pixel stays lit (protects the OLED).
 - **Auto-rotation** — the onboard QMI8658 motion sensor rotates the whole UI
-  (and touch) in 90° steps to match how the device is sitting. Whatever
-  orientation it's in at power-on becomes "upright" (0°); turn it a quarter-turn
-  and the screen follows, debounced so it won't flicker.
+  in 90° steps to match how the device is sitting. Whatever orientation it's in
+  at power-on becomes "upright" (0°); turn it a quarter-turn and the screen
+  follows, debounced so it won't flicker. Swipe navigation stays correct at every
+  orientation. (Caveat: with stock ESPHome, widget **tap** zones are accurate at
+  0°/180° but offset at 90°/270°, because ESPHome's LVGL input device rotates
+  touch in the same direction as this board's software display rotation, so it
+  double-rotates. For pixel-perfect taps at all four orientations, make
+  `LvglComponent::rotate_coordinates` in `lvgl_esphome.cpp` a no-op so the
+  cst9217 driver is the sole touch-rotation point — not required if you navigate
+  by swipe.)
 - **Swipe navigation** and AXP2101 battery management (fast-charge tuned).
 
 ## Navigation (all swipe-based)

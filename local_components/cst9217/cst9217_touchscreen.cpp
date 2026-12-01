@@ -172,10 +172,10 @@ void CST9217Touchscreen::update_touches() {
     if (status == 0x06) {
       int16_t x = ((p[1] << 4) | (p[3] >> 4));
       int16_t y = ((p[2] << 4) | (p[3] & 0x0F));
-      // Match a runtime LVGL display rotation. The base-class transform in use
-      // here is mirror_x + mirror_y (a pure 180° rotation), which commutes with
-      // this rotation, so rotating the RAW point by the display angle yields the
-      // correctly rotated final coordinate once the base transform is applied.
+      // Single rotation point for touch: rotate the raw point (clockwise) to
+      // match the runtime LVGL display rotation. ESPHome's own LVGL touch
+      // rotation is disabled locally, so this is the only place touch is rotated,
+      // and it feeds both widget hit-testing and the swipe handler.
       const int16_t N = (int16_t) this->touch_res_x_;  // square panel (466)
       int16_t rx = x, ry = y;
       switch (this->app_rotation_) {
